@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 DankFlickable {
     id: root
@@ -79,13 +80,13 @@ DankFlickable {
         root.friday = item.repeats[5];
         root.saturday = item.repeats[6];
 
-        repeatsToggler.itemAt(0).checked = item.repeats[1];
-        repeatsToggler.itemAt(1).checked = item.repeats[2];
-        repeatsToggler.itemAt(2).checked = item.repeats[3];
-        repeatsToggler.itemAt(3).checked = item.repeats[4];
-        repeatsToggler.itemAt(4).checked = item.repeats[5];
-        repeatsToggler.itemAt(5).checked = item.repeats[6];
-        repeatsToggler.itemAt(6).checked = item.repeats[0];
+        repeatsToggler.itemAt(0).dayChecked = item.repeats[1];
+        repeatsToggler.itemAt(1).dayChecked = item.repeats[2];
+        repeatsToggler.itemAt(2).dayChecked = item.repeats[3];
+        repeatsToggler.itemAt(3).dayChecked = item.repeats[4];
+        repeatsToggler.itemAt(4).dayChecked = item.repeats[5];
+        repeatsToggler.itemAt(5).dayChecked = item.repeats[6];
+        repeatsToggler.itemAt(6).dayChecked = item.repeats[0];
 
         clockPicker.hour = alarmItem.hour || 0;
         clockPicker.minute = alarmItem.minutes || 0;
@@ -115,7 +116,7 @@ DankFlickable {
         RowLayout {
             Layout.fillWidth: true
 
-            DankButton {
+            DButton {
                 iconName: "arrow_back"
                 horizontalPadding: 0
                 iconSize: Theme.iconSizeLarge
@@ -132,7 +133,7 @@ DankFlickable {
                 Layout.fillWidth: true
             }
 
-            DankButton {
+            DButton {
                 text: "Save"
                 onClicked: root.save()
             }
@@ -169,7 +170,7 @@ DankFlickable {
                 Layout.fillHeight: true
                 spacing: Theme.spacingS
 
-                DankTextField {
+                DTextField {
                     id: nameText
                     text: alarmItem?.name || ""
                     placeholderText: "Name"
@@ -221,14 +222,14 @@ DankFlickable {
                                 id: "0"
                             }
                         ]
-                        delegate: DankButton {
+                        delegate: DButton {
                             required property var modelData
-                            property bool checked: root.getRepeat(modelData.id)
+                            property bool dayChecked: root.getRepeat(modelData.id)
                             text: modelData.text
-                            color: checked ? Theme.primary : Theme.primarySelected
+                            color: dayChecked ? Theme.primary : Theme.primarySelected
                             onClicked: {
-                                checked = !checked;
-                                root.setRepeat(modelData.id, checked);
+                                dayChecked = !dayChecked;
+                                root.setRepeat(modelData.id, dayChecked);
                             }
                             Layout.preferredWidth: 28
                             Layout.preferredHeight: 28
@@ -240,7 +241,7 @@ DankFlickable {
                     Layout.fillHeight: true
                 }
 
-                DankButton {
+                DButton {
                     text: "Remove Alarm"
                     Layout.fillWidth: true
                     Layout.bottomMargin: Theme.spacingM

@@ -5,8 +5,9 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
-DankButton {
+DButton {
     id: root
 
     required property AlarmService.Alarm modelData
@@ -56,7 +57,7 @@ DankButton {
             maximumLineCount: 1
         }
 
-        DankButton {
+        DButton {
             visible: modelData.alarming
             Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
             horizontalPadding: Theme.spacingL
@@ -78,7 +79,7 @@ DankButton {
             }
         }
 
-        DankButton {
+        DButton {
             width: 30
             Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
             horizontalPadding: Theme.spacingS

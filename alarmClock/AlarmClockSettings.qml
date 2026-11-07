@@ -3,6 +3,7 @@ import QtMultimedia
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -16,7 +17,7 @@ PluginSettings {
         defaultValue: Paths.shortenHome(Paths.strip(Qt.resolvedUrl("./alarm.wav")))
     }
 
-    DankButton {
+    DButton {
         iconName: testSound.playing ? "pause" : "play_arrow"
         text: testSound.playing ? "Stop" : "Test Sound"
         backgroundColor: testSound.playing ? Theme.error : Theme.primary

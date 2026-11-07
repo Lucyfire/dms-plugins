@@ -7,6 +7,7 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -43,7 +44,7 @@ Item {
             }
         }
 
-        DankButton {
+        DButton {
             id: createBtn
             visible: !showAlarmDetails
             anchors.horizontalCenter: parent.horizontalCenter
