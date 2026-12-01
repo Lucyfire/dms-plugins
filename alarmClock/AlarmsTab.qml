@@ -57,7 +57,7 @@ Item {
             }
         }
 
-        DankListView {
+        DListView {
             id: alarmList
 
             clip: true

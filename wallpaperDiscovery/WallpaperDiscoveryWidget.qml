@@ -4,6 +4,7 @@ import Quickshell
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -15,7 +16,7 @@ PluginComponent {
         wallpaperSlideout.toggle();
     }
 
-    DankSlideout {
+    DSlideout {
         id: wallpaperSlideout
         modelData: root.parentScreen || Screen
         title: I18n.tr("Wallpaper Discovery")
@@ -36,7 +37,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: "wallpaper_slideshow"
                 color: Theme.primary
                 size: root.iconSize
@@ -49,7 +50,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: "wallpaper_slideshow"
                 color: Theme.primary
                 size: root.iconSize

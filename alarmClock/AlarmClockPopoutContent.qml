@@ -4,13 +4,14 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Column {
     id: root
 
     spacing: Theme.spacingL
 
-    DankTabBar {
+    DTabBar {
         id: alarmTabBar
         width: parent.width - Theme.spacingS * 2
         currentIndex: AlarmService.alarmTab

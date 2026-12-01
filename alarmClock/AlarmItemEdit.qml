@@ -7,7 +7,7 @@ import qs.Services
 import qs.Widgets
 import qs.DCommon.Widgets
 
-DankFlickable {
+DFlickable {
     id: root
 
     anchors.horizontalCenter: parent.horizontalCenter
