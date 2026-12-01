@@ -8,6 +8,7 @@ import qs.Common
 import qs.Modals.FileBrowser
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -132,7 +133,7 @@ Item {
             width: parent.width - Theme.spacingS * 4
             height: 50
 
-            DankDropdown {
+            DDropdown {
                 width: parent.width * 0.2
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
@@ -144,7 +145,7 @@ Item {
                 }
             }
 
-            DankTextField {
+            DTextField {
                 id: wallpaperQuery
                 width: parent.width * 0.7
                 height: parent.height
@@ -161,7 +162,7 @@ Item {
                 }
             }
 
-            DankButton {
+            DButton {
                 width: parent.width * 0.1
                 height: parent.height
                 anchors.verticalCenter: parent.verticalCenter
@@ -203,7 +204,7 @@ Item {
                 width: parent.width
                 height: parent.height
 
-                DankGridView {
+                DGridView {
                     id: wallpaperGrid
                     Layout.alignment: Qt.AlignCenter
                     cellWidth: width / 2
@@ -327,7 +328,7 @@ Item {
                                         }
                                     }
 
-                                    DankIcon {
+                                    DIcon {
                                         id: downloadIcon
                                         visible: wallpaperMouseArea.containsMouse
                                         anchors.centerIn: parent
@@ -346,7 +347,7 @@ Item {
                     }
                 }
 
-                DankButton {
+                DButton {
                     id: loadMore
 
                     visible: {

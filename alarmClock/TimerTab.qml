@@ -7,6 +7,7 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -21,7 +22,7 @@ Item {
         height: parent.height
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             id: createBtn
             visible: !root.editting
             anchors.horizontalCenter: parent.horizontalCenter

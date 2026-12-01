@@ -70,7 +70,7 @@ DButton {
             }
         }
 
-        DankToggle {
+        DToggle {
             id: toggle
             checked: modelData.enabled
             Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter

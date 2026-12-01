@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -21,7 +22,7 @@ Item {
             spacing: 40
             anchors.horizontalCenter: parent.horizontalCenter
 
-            DankButton {
+            DButton {
                 width: 100
                 text: {
                     switch (AlarmService.stopwatchState) {
@@ -48,7 +49,7 @@ Item {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "Stop"
                 width: 100
                 visible: AlarmService.stopwatchState != AlarmService.StopwatchState.None
